@@ -1,0 +1,14 @@
+[
+  { "id": "clam",       "name": "蛤蜊",   "icon": "🦪", "season": [4,5,6,7,8,9,10] },
+  { "id": "snail",      "name": "海螺",   "icon": "🐚", "season": [3,4,5,6,7,8,9,10,11] },
+  { "id": "crab",       "name": "螃蟹",   "icon": "🦀", "season": [5,6,7,8,9,10] },
+  { "id": "oyster",     "name": "生蚝",   "icon": "🦪", "season": [10,11,12,1,2,3] },
+  { "id": "starfish",   "name": "海星",   "icon": "⭐", "season": [3,4,5,6,7,8,9,10,11] },
+  { "id": "urchin",     "name": "海胆",   "icon": "🌰", "season": [4,5,6,7,8,9] },
+  { "id": "octopus",    "name": "八爪鱼", "icon": "🐙", "season": [5,6,7,8,9,10] },
+  { "id": "mantis",     "name": "皮皮虾", "icon": "🦐", "season": [4,5,6,9,10] },
+  { "id": "tigerfish",  "name": "虾虎",   "icon": "🐟", "season": [3,4,5,6,7,8,9,10,11] },
+  { "id": "anemone",    "name": "海葵",   "icon": "🌸", "season": [4,5,6,7,8,9,10] },
+  { "id": "seaweed",    "name": "海菜",   "icon": "🌿", "season": [3,4,5,11,12,1,2] },
+  { "id": "abalone",    "name": "鲍鱼",   "icon": "🐚", "season": [6,7,8,9,10] }
+]
