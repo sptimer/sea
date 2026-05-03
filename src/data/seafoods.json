@@ -10,5 +10,6 @@
   { "id": "tigerfish",  "name": "虾虎",   "icon": "🐟", "season": [3,4,5,6,7,8,9,10,11] },
   { "id": "anemone",    "name": "海葵",   "icon": "🌸", "season": [4,5,6,7,8,9,10] },
   { "id": "seaweed",    "name": "海菜",   "icon": "🌿", "season": [3,4,5,11,12,1,2] },
-  { "id": "abalone",    "name": "鲍鱼",   "icon": "🐚", "season": [6,7,8,9,10] }
+  { "id": "abalone",    "name": "鲍鱼",   "icon": "🐚", "season": [6,7,8,9,10] },
+  { "id": "mussel",     "name": "海虹",   "icon": "🟦", "season": [3,4,5,6,9,10,11] }
 ]
