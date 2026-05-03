@@ -1,0 +1,41 @@
+[
+  {
+    "id": "yangmadao-east",
+    "name": "养马岛东海岸",
+    "district": "牟平区",
+    "lng": 121.567,
+    "lat": 37.469,
+    "tideStation": "yantai",
+    "difficulty": "easy",
+    "description": "礁石海岸，退潮后大片潮间带，适合新手",
+    "seafoods": ["clam", "snail", "oyster", "crab", "starfish"],
+    "photos": [],
+    "tips": "穿防滑鞋，注意涨潮信号"
+  },
+  {
+    "id": "jinshatan",
+    "name": "金沙滩",
+    "district": "开发区",
+    "lng": 121.220,
+    "lat": 37.498,
+    "tideStation": "yantai",
+    "difficulty": "easy",
+    "description": "细沙海滩，适合捡贝壳和挖蛤蜊",
+    "seafoods": ["clam", "mantis", "tigerfish"],
+    "photos": [],
+    "tips": "海滩开阔，注意防晒"
+  },
+  {
+    "id": "penglai-pavilion",
+    "name": "蓬莱阁海岸",
+    "district": "蓬莱区",
+    "lng": 120.756,
+    "lat": 37.815,
+    "tideStation": "penglai",
+    "difficulty": "medium",
+    "description": "礁石较多，海螺与生蚝丰富",
+    "seafoods": ["snail", "oyster", "crab", "octopus"],
+    "photos": [],
+    "tips": "礁石湿滑，建议带手套"
+  }
+]
