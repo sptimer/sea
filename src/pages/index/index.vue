@@ -10,6 +10,7 @@ import spots from '@/data/spots.json';
 const userLocation = ref(null);          // { lat, lng, source }
 const locationDenied = ref(false);
 const outsideYantai = ref(false);
+const isLocating = ref(false);
 const selectedSpot = ref(null);
 const selectedSpotId = computed(() => selectedSpot.value?.id || null);
 
@@ -24,6 +25,7 @@ const userDistanceToSelected = computed(() => {
 });
 
 async function tryLocate() {
+  isLocating.value = true;
   try {
     const loc = await getCurrentLocation();
     userLocation.value = loc;
@@ -34,6 +36,8 @@ async function tryLocate() {
   } catch (err) {
     locationDenied.value = err.reason === 'denied';
     // fallback 不设置 userLocation，地图用烟台中心
+  } finally {
+    isLocating.value = false;
   }
 }
 
@@ -46,10 +50,15 @@ function closeDrawer() {
 }
 
 function findNearest() {
+  if (isLocating.value) return; // prevent double tap during in-flight
   if (!userLocation.value) {
-    tryLocate().then(() => {
-      if (userLocation.value) findNearest();
-    });
+    tryLocate()
+      .then(() => {
+        if (userLocation.value) findNearest();
+      })
+      .catch(() => {
+        // tryLocate already handles its own errors; this is defensive
+      });
     return;
   }
   const nearest = findNearestSpot(userLocation.value.lat, userLocation.value.lng, spots);
@@ -78,10 +87,10 @@ onMounted(tryLocate);
       />
       <button
         class="find-btn"
-        :disabled="locationDenied"
+        :disabled="locationDenied || isLocating"
         @click="findNearest"
       >
-        {{ locationDenied ? '需要定位权限' : '找最近' }}
+        {{ locationDenied ? '需要定位权限' : isLocating ? '定位中…' : '找最近' }}
       </button>
     </view>
 

@@ -1,5 +1,5 @@
 <script setup>
-import { computed } from 'vue';
+import { ref, computed, onMounted, onUnmounted } from 'vue';
 import { getTodayTides, getTideWindowsForSpot, todayDateStr } from '@/composables/useTide.js';
 import { classifyWindow } from '@/utils/tide-windows.js';
 import SeafoodTags from './SeafoodTags.vue';
@@ -16,10 +16,18 @@ const dateStr = computed(() => todayDateStr());
 const tides = computed(() => (props.spot ? getTodayTides(props.spot.tideStation, dateStr.value) : []));
 const windows = computed(() => (props.spot ? getTideWindowsForSpot(props.spot, dateStr.value) : []));
 
-const now = new Date();
+const now = ref(new Date());
+let nowTimer = null;
+onMounted(() => {
+  nowTimer = setInterval(() => { now.value = new Date(); }, 60_000);
+});
+onUnmounted(() => {
+  if (nowTimer) clearInterval(nowTimer);
+});
+
 const activeOrUpcoming = computed(() => {
   return windows.value
-    .map((w) => ({ ...w, status: classifyWindow(w, now) }))
+    .map((w) => ({ ...w, status: classifyWindow(w, now.value) }))
     .find((w) => w.status !== 'past') || null;
 });
 

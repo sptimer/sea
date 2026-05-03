@@ -22,6 +22,9 @@ const YANTAI_CENTER = [121.3914, 37.5394];
 async function initMap() {
   try {
     const AMap = await loadAMap();
+    // Mini-program path returns null (uses native <map> component instead).
+    // Bail out on H5 if AMap somehow loaded as null too — surfaces as map error.
+    if (!AMap) return;
     mapInstance = new AMap.Map(mapEl.value, {
       zoom: 11,
       center: YANTAI_CENTER,
@@ -81,6 +84,7 @@ function panToSpot(spotId) {
 watch(() => props.userLocation, async () => {
   if (mapInstance) {
     const AMap = await loadAMap();
+    if (!AMap) return;
     renderUser(AMap);
   }
 });
