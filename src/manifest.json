@@ -1,0 +1,16 @@
+{
+  "name": "烟台赶海地图",
+  "appid": "",
+  "description": "帮你找到烟台最适合赶海的地方",
+  "versionName": "0.1.0",
+  "versionCode": "100",
+  "h5": {
+    "title": "烟台赶海地图",
+    "router": { "mode": "hash" }
+  },
+  "mp-weixin": {
+    "appid": "",
+    "setting": { "urlCheck": false }
+  },
+  "vueVersion": "3"
+}
