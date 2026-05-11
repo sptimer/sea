@@ -10,7 +10,7 @@ const props = defineProps({
 });
 const emit = defineEmits(['markerClick', 'mapReady']);
 
-const mapEl = ref(null);
+const mapElId = `amap-${Math.random().toString(36).slice(2, 9)}`;
 const errorMsg = ref('');
 let mapInstance = null;
 let userMarker = null;
@@ -25,7 +25,7 @@ async function initMap() {
     // Mini-program path returns null (uses native <map> component instead).
     // Bail out on H5 if AMap somehow loaded as null too — surfaces as map error.
     if (!AMap) return;
-    mapInstance = new AMap.Map(mapEl.value, {
+    mapInstance = new AMap.Map(mapElId, {
       zoom: 11,
       center: YANTAI_CENTER,
       viewMode: '2D'
@@ -104,7 +104,7 @@ defineExpose({ panToSpot });
       <text>{{ errorMsg }}</text>
       <button class="retry" @click="initMap">重试</button>
     </view>
-    <view v-else ref="mapEl" class="map" />
+    <view v-else :id="mapElId" class="map" />
   </view>
 </template>
 
